@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rustic Crust Artisan Bakery — Handcrafted sourdough, croissants, cakes & pastries baked fresh daily with organic ingredients.">
+    <title>Rustic Crust | Artisan Bakery</title>
+
+    <!-- Google Fonts: Playfair Display for headings, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bakery: {
+                            50: '#FFF9F2',
+                            100: '#FFF3E4',
+                            200: '#FDE4C2',
+                            300: '#FBD09F',
+                            400: '#F0B86C',
+                            500: '#D4A574',
+                            600: '#B8894A',
+                            700: '#8B5E3C',
+                            800: '#6B3F24',
+                            900: '#3C2415',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['"Playfair Display"', 'Georgia', 'serif'],
+                        'body': ['Inter', 'Arial', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-soft': 'pulseSoft 2.5s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.7s ease-out forwards',
+                    },
+                    keyframes: {
+                        pulseSoft: {
+                            '0%, 100%': { transform: 'scale(1)', boxShadow: '0 4px 18px rgba(37, 211, 102, 0.35)' },
+                            '50%': { transform: 'scale(1.08)', boxShadow: '0 8px 30px rgba(37, 211, 102, 0.55)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ── Scroll-reveal animation ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Stagger children ── */
+        .reveal-stagger>*:nth-child(1) {
+            transition-delay: 0ms;
+        }
+        .reveal-stagger>*:nth-child(2) {
+            transition-delay: 100ms;
+        }
+        .reveal-stagger>*:nth-child(3) {
+            transition-delay: 200ms;
+        }
+        .reveal-stagger>*:nth-child(4) {
+            transition-delay: 300ms;
+        }
+        .reveal-stagger>*:nth-child(5) {
+            transition-delay: 400ms;
+        }
+
+        /* ── Mobile menu transition ── */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        #mobile-menu.open {
+            max-height: 320px;
+            opacity: 1;
+        }
+
+        /* ── Nav background transition on scroll ── */
+        #navbar {
+            transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+        }
+        #navbar.scrolled {
+            background-color: rgba(255, 249, 242, 0.97);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(60, 36, 21, 0.08);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        /* ── Form input focus glow ── */
+        .input-focus-ring {
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .input-focus-ring:focus {
+            border-color: #B8894A;
+            box-shadow: 0 0 0 3px rgba(184, 137, 74, 0.18);
+            outline: none;
+        }
+
+        /* ── Smooth image zoom on product cards ── */
+        .product-card:hover .product-img {
+            transform: scale(1.06);
+        }
+        .product-img {
+            transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        /* ── Custom scrollbar (optional polish) ── */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A574;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8894A;
+        }
+
+        /* ── Hero parallax-ish overlay ── */
+        @media (min-width: 768px) {
+            #hero {
+                background-attachment: fixed;
+            }
+        }
+    </style>
+</head>
+<body class="font-body text-bakery-900 bg-bakery-50 antialiased leading-relaxed">
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  NAVIGATION                            -->
+    <!-- ══════════════════════════════════════ -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 py-4 md:py-5 transition-all duration-300" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#hero" class="flex items-center gap-2 group" aria-label="Rustic Crust Home">
+                <span class="text-3xl">🥖</span>
+                <span class="font-display text-xl md:text-2xl font-bold tracking-tight text-bakery-800 group-hover:text-bakery-600 transition-colors">
+                    Rustic Crust
+                </span>
+            </a>
+
+            <!-- Desktop links -->
+            <ul class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide uppercase text-bakery-700">
+                <li><a href="#products" class="hover:text-bakery-500 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[2px] after:bg-bakery-500 after:transition-all hover:after:w-full">Our Bakes</a></li>
+                <li><a href="#about" class="hover:text-bakery-500 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[2px] after:bg-bakery-500 after:transition-all hover:after:w-full">Our Story</a></li>
+                <li><a href="#contact" class="hover:text-bakery-500 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[2px] after:bg-bakery-500 after:transition-all hover:after:w-full">Contact</a></li>
+                <li>
+                    <a href="#contact" class="inline-block bg-bakery-700 hover:bg-bakery-800 text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0">
+                        Order Now
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Mobile hamburger -->
+            <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2 z-50" aria-label="Toggle menu" aria-expanded="false">
+                <span class="block w-6 h-[2px] bg-bakery-800 rounded transition-all duration-300" id="bar1"></span>
+                <span class="block w-6 h-[2px] bg-bakery-800 rounded transition-all duration-300" id="bar2"></span>
+                <span class="block w-5 h-[2px] bg-bakery-800 rounded transition-all duration-300 ml-auto" id="bar3"></span>
+            </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden bg-bakery-50/98 backdrop-blur-md border-b border-bakery-200/60">
+            <ul class="flex flex-col items-center gap-4 py-5 text-sm font-medium tracking-wide uppercase text-bakery-700">
+                <li><a href="#products" class="mobile-link hover:text-bakery-500 transition-colors">Our Bakes</a></li>
+                <li><a href="#about" class="mobile-link hover:text-bakery-500 transition-colors">Our Story</a></li>
+                <li><a href="#contact" class="mobile-link hover:text-bakery-500 transition-colors">Contact</a></li>
+                <li>
+                    <a href="#contact" class="inline-block bg-bakery-700 hover:bg-bakery-800 text-white px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all mt-1">
+                        Order Now
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  HERO SECTION                         -->
+    <!-- ══════════════════════════════════════ -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat"
+    style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&q=80');">
+    <!-- Warm overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-bakery-900/55 via-bakery-900/40 to-bakery-900/70"></div>
+
+    <div class="relative z-10 text-center px-5 max-w-4xl mx-auto pt-20">
+        <!-- Badge -->
+        <span class="inline-block bg-bakery-400/90 backdrop-blur-sm text-white text-xs md:text-sm font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6 animate-fade-in">
+            Est. 2016 · Organic Ingredients
+        </span>
+
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight md:leading-none mb-6 reveal">
+            Handcrafted<br class="sm:hidden"> Bread,<br class="hidden sm:block"> Baked
+            <span class="italic font-medium text-bakery-300">With Soul</span>
+        </h1>
+        <p class="text-base sm:text-lg md:text-xl text-bakery-100/90 max-w-2xl mx-auto mb-10 reveal leading-relaxed">
+            Slow-fermented sourdough, flaky croissants, and rustic pastries — made from scratch every morning using stone-ground organic flour and time-honored techniques.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+            <a href="#products"
+            class="inline-block bg-bakery-500 hover:bg-bakery-600 text-white font-semibold px-8 py-4 rounded-full text-sm md:text-base tracking-wide uppercase shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 active:translate-y-0">
+            Explore Our Bakes
+        </a>
+        <a href="#contact"
+        class="inline-block border-2 border-white/70 hover:border-white text-white font-semibold px-8 py-4 rounded-full text-sm md:text-base tracking-wide uppercase hover:bg-white/10 transition-all duration-300">
+        Get In Touch
+    </a>
+</div>
+</div>
+
+<!-- Scroll indicator -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+    <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+    </svg>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!--  PRODUCTS / SERVICES SECTION          -->
+<!-- ══════════════════════════════════════ -->
+<section id="products" class="py-20 md:py-28 px-5 md:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+        <!-- Section header -->
+        <div class="text-center mb-14 md:mb-20 reveal">
+            <span class="text-bakery-500 text-xs md:text-sm font-semibold tracking-[0.2em] uppercase block mb-2">
+                Fresh From The Oven
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-bakery-900 mb-4">
+                Our Signature Bakes
+            </h2>
+            <p class="text-bakery-600/80 max-w-xl mx-auto text-sm md:text-base">
+                Every item is hand-shaped and baked in small batches throughout the day. What you taste is pure craft.
+            </p>
+        </div>
+
+        <!-- Product cards grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 reveal-stagger">
+            <!-- Card 1 -->
+            <article class="product-card group bg-bakery-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-400 flex flex-col">
+                <div class="overflow-hidden aspect-[4/3]">
+                    <img
+                    src="https://images.unsplash.com/photo-1549931319-a54579c0ce4b?w=600&q=80"
+                    alt="Artisan sourdough boule with golden crust"
+                    class="product-img w-full h-full object-cover"
+                    loading="lazy"
+                    width="600"
+                    height="450"
+                    >
+                </div>
+                <div class="p-5 md:p-6 flex flex-col flex-1">
+                    <h3 class="font-display text-lg md:text-xl font-semibold text-bakery-800 mb-1">Country Sourdough</h3>
+                    <p class="text-bakery-600/70 text-sm mb-4 flex-1">24-hour fermented boule with a crackling crust and open, tender crumb.</p>
+                    <span class="text-bakery-500 font-bold text-sm tracking-wide">From $8.50</span>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="product-card group bg-bakery-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-400 flex flex-col">
+                <div class="overflow-hidden aspect-[4/3]">
+                    <img
+                    src="https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=600&q=80"
+                    alt="Flaky butter croissants on a rack"
+                    class="product-img w-full h-full object-cover"
+                    loading="lazy"
+                    width="600"
+                    height="450"
+                    >
+                </div>
+                <div class="p-5 md:p-6 flex flex-col flex-1">
+                    <h3 class="font-display text-lg md:text-xl font-semibold text-bakery-800 mb-1">Butter Croissant</h3>
+                    <p class="text-bakery-600/70 text-sm mb-4 flex-1">84-layer laminated dough with European-style butter. Flaky, airy, irresistible.</p>
+                    <span class="text-bakery-500 font-bold text-sm tracking-wide">From $4.75</span>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="product-card group bg-bakery-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-400 flex flex-col">
+                <div class="overflow-hidden aspect-[4/3]">
+                    <img
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80"
+                    alt="Decadent chocolate layer cake"
+                    class="product-img w-full h-full object-cover"
+                    loading="lazy"
+                    width="600"
+                    height="450"
+                    >
+                </div>
+                <div class="p-5 md:p-6 flex flex-col flex-1">
+                    <h3 class="font-display text-lg md:text-xl font-semibold text-bakery-800 mb-1">Chocolate Fudge Cake</h3>
+                    <p class="text-bakery-600/70 text-sm mb-4 flex-1">Rich, moist layers with Belgian chocolate ganache. A celebration staple.</p>
+                    <span class="text-bakery-500 font-bold text-sm tracking-wide">From $36.00</span>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="product-card group bg-bakery-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-400 flex flex-col">
+                <div class="overflow-hidden aspect-[4/3]">
+                    <img
+                    src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80"
+                    alt="Assorted artisan cookies"
+                    class="product-img w-full h-full object-cover"
+                    loading="lazy"
+                    width="600"
+                    height="450"
+                    >
+                </div>
+                <div class="p-5 md:p-6 flex flex-col flex-1">
+                    <h3 class="font-display text-lg md:text-xl font-semibold text-bakery-800 mb-1">Cookie Collection</h3>
+                    <p class="text-bakery-600/70 text-sm mb-4 flex-1">Six varieties: chocolate chip, oatmeal raisin, double ginger & more.</p>
+                    <span class="text-bakery-500 font-bold text-sm tracking-wide">From $14.00 / box</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!--  ABOUT SECTION                        -->
+<!-- ══════════════════════════════════════ -->
+<section id="about" class="py-20 md:py-28 px-5 md:px-8 bg-bakery-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center">
+            <!-- Image side -->
+            <div class="relative reveal">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-lg">
+                    <img
+                    src="https://images.unsplash.com/photo-1507636407664-a16e011e5b13?w=700&q=80"
+                    alt="Artisan baker kneading dough by hand"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                    width="700"
+                    height="875"
+                    >
+                </div>
+                <!-- Decorative badge -->
+                <div class="absolute -bottom-5 -right-5 md:-bottom-6 md:-right-8 bg-white rounded-xl shadow-lg px-4 py-3 md:px-6 md:py-4 text-center">
+                    <span class="block font-display text-2xl md:text-3xl font-bold text-bakery-700">9+</span>
+                    <span class="block text-xs md:text-sm text-bakery-500 font-medium uppercase tracking-wide">Years of<br>Craft</span>
+                </div>
+            </div>
+
+            <!-- Text side -->
+            <div class="reveal">
+                <span class="text-bakery-500 text-xs md:text-sm font-semibold tracking-[0.2em] uppercase block mb-2">
+                    Our Story
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-bakery-900 mb-6">
+                    Born From a<br>Sourdough Starter<br>& a Dream
+                </h2>
+                <p class="text-bakery-700/80 leading-relaxed mb-4">
+                    Rustic Crust began in 2016 in a tiny garage with a 120-year-old sourdough starter named <em>Gertrude</em>. Founder Mia Valenti — a former architect turned baker — believed that real bread needs only three things: flour, water, and time.
+                </p>
+                <p class="text-bakery-700/80 leading-relaxed mb-6">
+                    Today, our team of 14 passionate bakers carries that philosophy forward. We mill select grains in-house, partner with regional organic farms, and never use preservatives, dough conditioners, or shortcuts. Every loaf that leaves our oven is a quiet rebellion against factory bread.
+                </p>
+                <div class="flex flex-wrap gap-6 text-sm text-bakery-600">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">🌾</span> 100% Organic Flour
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">🤲</span> Hand-Shaped Daily
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">🔥</span> Wood-Fired Ovens
+                    </div>
+                </div>
+                <!-- Signature -->
+                <div class="mt-8 pt-6 border-t border-bakery-200/60">
+                    <p class="font-display italic text-xl text-bakery-600">— Mia Valenti, Founder</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!--  CONTACT SECTION                      -->
+<!-- ══════════════════════════════════════ -->
+<section id="contact" class="py-20 md:py-28 px-5 md:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 md:gap-16">
+            <!-- Info column -->
+            <div class="lg:col-span-2 reveal">
+                <span class="text-bakery-500 text-xs md:text-sm font-semibold tracking-[0.2em] uppercase block mb-2">
+                    Get In Touch
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-bakery-900 mb-6">
+                    Let's Talk<br>Bread
+                </h2>
+                <p class="text-bakery-700/80 leading-relaxed mb-8">
+                    Whether you'd like to place a custom order, inquire about wholesale, or just say hello — we'd love to hear from you.
+                </p>
+                <div class="space-y-5 text-sm md:text-base text-bakery-700">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl mt-0.5">📍</span>
+                        <div>
+                            <strong class="block text-bakery-800">Visit Us</strong>
+                            42 Elmwood Lane, Mill District<br>Portland, OR 97202
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl mt-0.5">🕗</span>
+                        <div>
+                            <strong class="block text-bakery-800">Hours</strong>
+                            Tue – Sun: 7am – 4pm<br>Monday: Closed
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl mt-0.5">📞</span>
+                        <div>
+                            <strong class="block text-bakery-800">Call</strong>
+                            (503) 555-0142
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form column -->
+            <div class="lg:col-span-3 reveal">
+                <form id="contact-form" class="bg-bakery-50 rounded-2xl p-6 md:p-10 shadow-sm" novalidate>
+                    <h3 class="font-display text-xl md:text-2xl font-semibold text-bakery-800 mb-6">Send a Message</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-bakery-700 mb-1.5">Full Name *</label>
+                            <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                            placeholder="Jane Doe"
+                            class="input-focus-ring w-full bg-white border border-bakery-200 rounded-xl px-4 py-3 text-sm text-bakery-900 placeholder:text-bakery-400"
+                            >
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-bakery-700 mb-1.5">Email Address *</label>
+                            <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="jane@example.com"
+                            class="input-focus-ring w-full bg-white border border-bakery-200 rounded-xl px-4 py-3 text-sm text-bakery-900 placeholder:text-bakery-400"
+                            >
+                        </div>
+                    </div>
+                    <div class="mb-5">
+                        <label for="subject" class="block text-sm font-medium text-bakery-700 mb-1.5">Subject</label>
+                        <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="Custom cake order"
+                        class="input-focus-ring w-full bg-white border border-bakery-200 rounded-xl px-4 py-3 text-sm text-bakery-900 placeholder:text-bakery-400"
+                        >
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium text-bakery-700 mb-1.5">Your Message *</label>
+                        <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        required
+                        placeholder="Tell us what you're looking for..."
+                        class="input-focus-ring w-full bg-white border border-bakery-200 rounded-xl px-4 py-3 text-sm text-bakery-900 placeholder:text-bakery-400 resize-none"
+                    ></textarea>
+                </div>
+                <button
+                type="submit"
+                id="submit-btn"
+                class="w-full sm:w-auto bg-bakery-700 hover:bg-bakery-800 text-white font-semibold px-8 py-3.5 rounded-full text-sm tracking-wide uppercase shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-2"
+                >
+                <span id="btn-text">Send Message</span>
+                <svg id="btn-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+            </button>
+            <!-- Success message (hidden by default) -->
+            <div id="form-success" class="hidden mt-5 bg-green-50 border border-green-200 text-green-800 rounded-xl px-5 py-4 text-sm flex items-center gap-3">
+                <span class="text-xl">✅</span>
+                <div>
+                    <strong>Message sent!</strong> We'll get back to you within 24 hours.
+                </div>
+            </div>
+            <!-- Error message (hidden by default) -->
+            <div id="form-error" class="hidden mt-5 bg-red-50 border border-red-200 text-red-800 rounded-xl px-5 py-4 text-sm flex items-center gap-3">
+                <span class="text-xl">⚠️</span>
+                <div id="form-error-text">Something went wrong. Please try again.</div>
+            </div>
+        </form>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!--  FOOTER                               -->
+<!-- ══════════════════════════════════════ -->
+<footer class="bg-bakery-900 text-bakery-200 py-12 px-5 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">🥖</span>
+            <span class="font-display text-lg font-semibold text-white">Rustic Crust</span>
+        </div>
+        <p class="text-bakery-400 text-center">
+            &copy; 2026 Rustic Crust Artisan Bakery. All rights reserved.
+        </p>
+        <div class="flex gap-5">
+            <a href="#" class="hover:text-white transition-colors" aria-label="Instagram">Instagram</a>
+            <a href="#" class="hover:text-white transition-colors" aria-label="Facebook">Facebook</a>
+            <a href="#" class="hover:text-white transition-colors" aria-label="Twitter">Twitter</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════════════════════════════════ -->
+<!--  WHATSAPP FLOATING BUTTON             -->
+<!-- ══════════════════════════════════════ -->
+<a
+href="https://wa.me/15035550142?text=Hello%20Rustic%20Crust!%20I'd%20like%20to%20place%20an%20order%20%E2%9E%A1%EF%B8%8F"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Chat on WhatsApp"
+class="fixed bottom-6 right-6 z-50 w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg animate-pulse-soft hover:animate-none hover:scale-110 transition-transform duration-300"
+title="Chat with us on WhatsApp"
+>
+<!-- WhatsApp SVG icon -->
+<svg class="w-7 h-7 md:w-8 md:h-8" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+</svg>
+</a>
+
+<!-- ══════════════════════════════════════ -->
+<!--  SCRIPTS                              -->
+<!-- ══════════════════════════════════════ -->
+<script>
+    (function() {
+        // ── DOM refs ──────────────────────────
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnSpinner = document.getElementById('btn-spinner');
+        const formSuccess = document.getElementById('form-success');
+        const formError = document.getElementById('form-error');
+        const formErrorText = document.getElementById('form-error-text');
+
+        let menuOpen = false;
+
+        // ── Mobile menu toggle ───────────────
+        function openMenu() {
+            menuOpen = true;
+            mobileMenu.classList.add('open');
+            menuToggle.setAttribute('aria-expanded', 'true');
+            bar1.style.transform = 'rotate(45deg) translate(5px, 6px)';
+            bar2.style.opacity = '0';
+            bar3.style.transform = 'rotate(-45deg) translate(5px, -6px)';
+            bar3.style.width = '24px';
+        }
+
+        function closeMenu() {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            bar1.style.transform = 'rotate(0) translate(0, 0)';
+            bar2.style.opacity = '1';
+            bar3.style.transform = 'rotate(0) translate(0, 0)';
+            bar3.style.width = '20px';
+        }
+
+        menuToggle.addEventListener('click', () => {
+            if (menuOpen) closeMenu();
+            else openMenu();
+        });
+
+        // Close menu when a mobile link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                closeMenu();
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (menuOpen && !navbar.contains(e.target)) {
+                closeMenu();
+            }
+        });
+
+        // ── Navbar scroll effect ─────────────
+        function updateNavScroll() {
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+        window.addEventListener('scroll', updateNavScroll, { passive: true });
+        updateNavScroll(); // initial check
+
+        // ── Scroll-reveal animations ─────────
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -30px 0px',
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Also observe stagger children individually for a nicer effect
+        const staggerContainers = document.querySelectorAll('.reveal-stagger');
+        staggerContainers.forEach(container => {
+            const children = container.querySelectorAll('.product-card, article');
+            children.forEach(child => {
+                child.classList.add('reveal');
+                revealObserver.observe(child);
+            });
+        });
+
+        // ── Contact form handler ─────────────
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Hide previous messages
+            formSuccess.classList.add('hidden');
+            formError.classList.add('hidden');
+
+            // Basic validation
+            const name = contactForm.querySelector('#name').value.trim();
+            const email = contactForm.querySelector('#email').value.trim();
+            const message = contactForm.querySelector('#message').value.trim();
+
+            if (!name || !email || !message) {
+                formErrorText.textContent = 'Please fill in all required fields (Name, Email, and Message).';
+                formError.classList.remove('hidden');
+                formError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                formErrorText.textContent = 'Please enter a valid email address.';
+                formError.classList.remove('hidden');
+                formError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
+
+            // Simulate submission
+            btnText.textContent = 'Sending...';
+            btnSpinner.classList.remove('hidden');
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+            submitBtn.style.cursor = 'not-allowed';
+
+            // Simulate network delay (replace with actual fetch in production)
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Show success
+            btnText.textContent = 'Send Message';
+            btnSpinner.classList.add('hidden');
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+            formSuccess.classList.remove('hidden');
+            formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            contactForm.reset();
+
+            // Auto-hide success after 6 seconds
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 6000);
+        });
+
+        // ── Log ready state ──────────────────
+        console.log('%c🥖 Rustic Crust %cready — scroll down to explore!',
+            'font-size:1.2em;font-weight:bold;',
+            'font-size:1em;');
+        console.log('%c👋 Interested in this layout? Built with Tailwind CSS + vanilla JS.',
+            'color:#8B5E3C;');
+    })();
+</script>
+</body>
+</html>
